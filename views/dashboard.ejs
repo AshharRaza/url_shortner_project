@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>URL Shortener - Dashboard</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>URL Shortener</h1>
+    <a href="/stats" class="stats-btn">📊 Stats</a>
+  </header>
+
+  <main class="container">
+
+    <section class="shorten-card">
+      <h2>Shorten Your URL</h2>
+      <form action="/shorten" method="POST" class="shorten-form">
+        <input type="url" name="originalUrl" placeholder="Paste or type full URL (https://...)" required />
+        <input name="shortCode" placeholder="Optional custom short code" />
+        <button type="submit">Generate Link</button>
+      </form>
+    </section>
+   <% if (error) { %>
+  <div class="error-box"><%= error %></div>
+<% } %>
+
+    <section class="links-section">
+      <h2>Recent Links</h2>
+
+      <table class="links-table">
+        <thead>
+          <tr>
+            <th>Original URL</th>
+            <th>Short</th>
+            <th>Clicks</th>
+            <th>Last Clicked</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (urls.length === 0) { %>
+            <tr><td colspan="5" class="empty">No links yet</td></tr>
+          <% } %>
+
+          <% urls.forEach(u => { %>
+            <tr>
+              <td class="wrap"><a href="<%= u.original_url %>" target="_blank"><%= u.original_url %></a></td>
+              <td class="short-code"><%= u.short_code %></td>
+              <td><%= u.clicks %></td>
+             <td><%= u.last_click ? new Date(u.last_click).toLocaleString() : "—" %></td>
+              <td class="actions">
+                <button class="copy-btn" onclick="copyShort('<%= u.short_code %>')">Copy</button>
+                <a href="/<%= u.short_code %>" class="open-btn" target="_blank">Open</a>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <script src="/script.js"></script>
+</body>
+</html>

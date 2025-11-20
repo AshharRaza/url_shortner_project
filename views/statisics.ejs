@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>URL Shortener - Stats</title>
+  <link rel="stylesheet" href="/stats.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <h1>📊 Stats Overview</h1>
+    <nav><a href="/" class="back-btn">← Back to Dashboard</a></nav>
+  </header>
+
+  <main class="container">
+
+    <section class="search-card">
+      <form class="search-form" action="/search" method="GET">
+        <input name="q" placeholder="Search by shortcode or original URL" />
+      <button type="submit">Search</button>
+      </form>
+    </section>
+
+    <section class="table-section">
+      <h2>All Shortened Links</h2>
+
+      <table class="links-table">
+        <thead>
+          <tr>
+            <th>Original URL</th>
+            <th>Short Code</th>
+            <th>Clicks</th>
+            <th>Created At</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% if (urls.length === 0) { %>
+            <tr><td colspan="5" class="empty">No records found</td></tr>
+          <% } %>
+
+          <% urls.forEach(u => { %>
+            <tr>
+              <td class="wrap"><a href="<%= u.original_url%>" target="_blank"><%= u.original_url%></a></td>
+              <td class="short"><%= u.short_code %></td>
+              <td><%= u.clicks %></td>
+              <td><%= new Date(u.created_at).toLocaleString() %></td>
+              <td>
+                 <a class="details-btn"  href="/stats/<%= u.short_code %>">Details</a>
+                <form method="POST" action="/delete/<%= u.id %>" 
+                      onsubmit="return confirm('Delete this link?')">
+                  <button type="submit" class="delete">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+</body>
+</html>

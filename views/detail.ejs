@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>URL Details</title>
+  <link rel="stylesheet" href="/stats.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <h1>🔎 Link Details</h1>
+    <a href="/stats" class="back-btn">← Back</a>
+  </header>
+
+  <main class="container detail-card">
+
+    <h2>Short Code: <%= data.short_code %></h2>
+
+    <p><strong>Original URL:</strong> 
+      <a href="<%= data.original_url %>" target="_blank">
+        <%= data.original_url %>
+      </a>
+    </p>
+
+    <p><strong>Total Clicks:</strong> <%= data.clicks %></p>
+
+    <p><strong>Last Click:</strong> 
+      <%= data.last_click ? new Date(data.last_click).toLocaleString() : "—" %>
+    </p>
+
+    <p><strong>Created At:</strong> 
+      <%= new Date(data.created_at).toLocaleString() %>
+    </p>
+
+    <div class="actions">
+      <a class="open-btn" href="/<%= data.short_code %>" target="_blank">Open URL</a>
+    </div>
+
+  </main>
+</body>
+</html>
